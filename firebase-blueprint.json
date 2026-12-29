@@ -1,0 +1,181 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "A student or group participating in the Digital Skills interactive quiz journey.",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "normalizedName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "className": {
+          "type": "string",
+          "enum": ["2م/أ", "2م/ب", "2م/ج"]
+        },
+        "entryType": {
+          "type": "string",
+          "enum": ["student", "group"]
+        },
+        "answeredCount": {
+          "type": "integer"
+        },
+        "correctCount": {
+          "type": "integer"
+        },
+        "points": {
+          "type": "integer"
+        },
+        "completedStagesCount": {
+          "type": "integer"
+        },
+        "videoAnswered": {
+          "type": "integer"
+        },
+        "videoCorrect": {
+          "type": "integer"
+        },
+        "videoCompleted": {
+          "type": "boolean"
+        },
+        "infographicAnswered": {
+          "type": "integer"
+        },
+        "infographicCorrect": {
+          "type": "integer"
+        },
+        "infographicCompleted": {
+          "type": "boolean"
+        },
+        "pythonAnswered": {
+          "type": "integer"
+        },
+        "pythonCorrect": {
+          "type": "integer"
+        },
+        "pythonCompleted": {
+          "type": "boolean"
+        },
+        "allCompleted": {
+          "type": "boolean"
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "studentId",
+        "name",
+        "normalizedName",
+        "className",
+        "entryType",
+        "answeredCount",
+        "correctCount",
+        "points",
+        "completedStagesCount",
+        "videoAnswered",
+        "videoCorrect",
+        "videoCompleted",
+        "infographicAnswered",
+        "infographicCorrect",
+        "infographicCompleted",
+        "pythonAnswered",
+        "pythonCorrect",
+        "pythonCompleted",
+        "allCompleted",
+        "startedAt",
+        "updatedAt"
+      ]
+    },
+    "StageAnswer": {
+      "title": "StageAnswer",
+      "description": "Immutable submitted answers for a single lesson stage by a student or group.",
+      "type": "object",
+      "properties": {
+        "stageId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "unitId": {
+          "type": "string",
+          "enum": ["video", "infographic", "python"]
+        },
+        "lessonNumber": {
+          "type": "integer"
+        },
+        "lessonTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "totalQuestions": {
+          "type": "integer"
+        },
+        "correctCount": {
+          "type": "integer"
+        },
+        "points": {
+          "type": "integer"
+        },
+        "responses": {
+          "type": "object"
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "stageId",
+        "studentId",
+        "unitId",
+        "lessonNumber",
+        "lessonTitle",
+        "totalQuestions",
+        "correctCount",
+        "points",
+        "responses",
+        "submittedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Student and group profiles, stage progress, total points, and completion lock state."
+    },
+    "/students/{studentId}/answers/{stageId}": {
+      "schema": { "$ref": "#/entities/StageAnswer" },
+      "description": "Immutable submitted stage answers for teacher inspection and cascade deletion."
+    }
+  }
+}
